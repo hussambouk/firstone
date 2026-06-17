@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DH CLUB | Portfolio</title>
+  <link rel="stylesheet" href="tex34.css" />
+</head>
+<body>
+
+  <!-- Animation de fond -->
+  <div class="bg-animation">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Barre de navigation -->
+  <nav>
+    <div class="nav-logo">Digital Hub Club</div>
+    <ul class="nav-links">
+      <li><a href="#introduction" class="active">Intro</a></li>
+      <li><a href="#specialite">Spécialités</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Section 1 : Introduction -->
+  <section id="introduction">
+    <div class="glass-card main-card">
+      <span class="section-tag">⚡ INTRODUCTION</span>
+      <h1>DH CLUB</h1>
+      <p id="typing-text" style="min-height: 50px;"></p>
+    </div>
+  </section>
+
+  <!-- Section 2 : Spécialités / Compétences -->
+  <section id="specialite">
+    <div class="glass-card">
+      <span class="section-tag">📊 Compétences</span>
+      <h2>Notre savoir-faire</h2>
+      <div class="grid">
+        <div class="grid-item">
+          <span class="icon">💻</span>
+          <h3>Programmation</h3>
+          <p>HTML, CSS, Python</p>
+        </div>
+        <div class="grid-item">
+          <span class="icon">🖼️</span>
+          <h3>Design Graphique</h3>
+          <p>Photoshop, Illustrator</p>
+        </div>
+        <div class="grid-item">
+          <span class="icon">☁️</span>
+          <h3>Graphisme 3D</h3>
+          <p>Blender et Animation</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3 : Projets de groupe -->
+  <section id="projets">
+    <div class="glass-card">
+      <span class="section-tag">🎓 NOS PÔLES</span>
+      <h2>Nos différents groupes</h2>
+      
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="badge">Pôle Programmation</span>
+          <h3>Développement Web</h3>
+          <p>Création de sites web fluides et rapides, dotés d'interfaces UI/UX uniques.</p>
+        </div>
+        <div class="project-card">
+          <span class="badge">Pôle Design</span>
+          <h3>Création 2D</h3>
+          <p>Conception graphique de cartes de visite, logos, identités visuelles, etc.</p>
+        </div>
+        <div class="project-card">
+          <span class="badge">Pôle Graphisme 3D</span>
+          <h3>Modélisation Blender</h3>
+          <p>Création de décors et d'architectures (maisons, paysages futuristes, intérieurs design).</p>
+        </div>
+      </div>
+
+      <!-- Ton bouton déplacé et centré ici dans la section projets -->
+      <div style="text-align: center; margin-top: 40px;">
+        <a href="#contact" class="btn">Contactez-nous →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 4 : Contact Formspree -->
+  <section id="contact">
+    <div class="glass-card">
+      <span class="section-tag">📬 CONTACT</span>
+      <h2>Démarrer un projet avec notre club</h2>
+      
+      <form action="https://formspree.io/f/xeewnkek" method="POST">
+        <div class="form-group">
+          <label for="nom">Identité / Nom</label>
+          <input type="text" id="nom" name="nom" placeholder="Entrez votre nom" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Votre adresse email</label>
+          <input type="email" id="email" name="email" placeholder="votre@adresse.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="message">Votre message</label>
+          <textarea id="message" name="message" placeholder="Quel est votre objectif ?" required></textarea>
+        </div>
+
+        <button type="submit" class="btn">Envoyer les données ✉️</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Scripts JavaScript -->
+  <script>
+    // 1. NAVIGATION ACTIVE AU SCROLL
+    const sections = document.querySelectorAll('section');
+    const links = document.querySelectorAll('.nav-links a');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        if (pageYOffset >= sectionTop - 150) {
+          current = section.getAttribute('id');
+        }
+      });
+      links.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href').includes(current)) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // 2. EFFET INTRO TYPING (Phrase corrigée)
+    const text = "Ce portfolio, réalisé par notre club, a pour but de renforcer les compétences de toute personne intéressée par la production et la création numérique.";
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        document.getElementById("typing-text").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 30);
+      }
+    }
+    window.onload = typeWriter;
+
+    // 3. MOUSE-TRACKING PARALLAXE 3D
+    const cards = document.querySelectorAll('.glass-card');
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left - (rect.width/2);
+        const y = e.clientY - rect.top - (rect.height/2);
+        
+        card.style.transform = `rotateX(${-y / 30}deg) rotateY(${x / 30}deg) translateY(-5px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = `rotateX(0deg) rotateY(0deg) translateY(0px)`;
+      });
+    });
+  </script>
+</body>
+</html>
